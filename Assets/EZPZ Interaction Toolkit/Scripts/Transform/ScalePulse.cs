@@ -9,6 +9,7 @@ Can be used for beating hearts, juciness effects for touch, etc.
 
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class ScalePulse : MonoBehaviour
 {
@@ -32,7 +33,8 @@ public class ScalePulse : MonoBehaviour
     private bool resetSwitch = false;
 
     //
-
+    public Action OnHover;
+    public Action OnHoverExit;
 
 	// Use this for initialization
 	void Start ()
@@ -102,6 +104,7 @@ public class ScalePulse : MonoBehaviour
 
         if (audioSource && hoverEnterSound)
             audioSource.PlayOneShot(hoverEnterSound);
+        OnHover?.Invoke();
 
     }
     /// <summary>
@@ -116,6 +119,7 @@ public class ScalePulse : MonoBehaviour
 
         if (audioSource && hoverExitSound)
             audioSource.PlayOneShot(hoverExitSound);
+        OnHoverExit?.Invoke();
     }
 
     /// <summary>
